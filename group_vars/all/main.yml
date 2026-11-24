@@ -2,6 +2,7 @@
 
 # we only use one director
 bareos_director: expert-circle-alicea
+bareos_director_name: "{{ bareos_director }}"
 
 # only needs to be adjusted for clients if public DNS resolution is not possible for some reason
 bareos_director_address: 192.168.0.4
