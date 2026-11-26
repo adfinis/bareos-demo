@@ -1,0 +1,13 @@
+---
+
+# default SD if no other is chosen
+bareos_storagedaemon: expert-circle-boba
+
+# always use the storage on the assigned SD
+bareos_storage: "Storage_{{ bareos_storagedaemon }}"
+
+bareos_storage_01_name: expert-circle-boba
+bareos_storage_01_address: 192.168.0.6
+
+bareos_storage_02_name: expert-circle-bobb
+bareos_storage_02_address: 192.168.0.7

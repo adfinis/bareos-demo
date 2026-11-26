@@ -1,0 +1,15 @@
+---
+
+# we only use one director
+bareos_director: expert-circle-alicea
+bareos_director_name: "{{ bareos_director }}"
+
+# only needs to be adjusted for clients if public DNS resolution is not possible for some reason
+bareos_director_address: 192.168.0.4
+
+# these lists have to be defined here, to add items later
+bareos_dir_jobs: []
+bareos_dir_clients: []
+
+# avoid overwrite of director master config
+bareos_dir_overwrite_dir_conf: false

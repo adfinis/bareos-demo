@@ -1,44 +1,17 @@
 ---
 
-# we only use one director
-bareos_director: expert-circle-alicea
-bareos_director_name: "{{ bareos_director }}"
-
-# only needs to be adjusted for clients if public DNS resolution is not possible for some reason
-bareos_director_address: 192.168.0.4
-
-bareos_storagedaemon: expert-circle-boba
-# always use the storage on the chosen Storage Daemon
-bareos_storage: "Storage_{{ bareos_storagedaemon }}"
-
-bareos_storage_01_name: expert-circle-boba
-bareos_storage_01_address: 192.168.0.6
-
-bareos_storage_02_name: expert-circle-bobb
-bareos_storage_02_address: 192.168.0.7
-
 bareos_group: Expert_Circle
 bareos_group_password: iekVnwhuk4zghseYWhtFcmLrbyseqaXn4yVqsikawL47LMVeRq
 
-# always use the ZFS storage on the chosen Storage Daemon
-#bareos_storage: "Storage_{{ bareos_storagedaemon }}"
-
-# naming the Bareos customer-specific resources
+# naming the Bareos group-specific resources
 bareos_job_prefix: "Job_{{ bareos_group }}"  # will be appended per client with "_{{ inventory_hostname }}"
 bareos_pool_prefix: "Pool_{{ bareos_group }}"
+
 bareos_message: "Standard"
-
-# these lists have to be defined here, to add items later
-bareos_dir_jobs: []
-bareos_dir_clients: []
-
-# avoid overwrite of director master config
-bareos_dir_overwrite_dir_conf: false
 
 # default settings that are applied for all regular hosts which do not have their own `bareos_fd_jobs` defined.
 # for example all DB hosts need their own settings and can therefore use different
 # settings like a different Bareos pool or schedule
-
 job_defaults:
   name: "{{ bareos_job_prefix }}_Daily_AlwaysIncremental"
   always_incremental: true  # https://docs.bareos.org/TasksAndConcepts/AlwaysIncrementalBackupScheme.html#always-incremental-concept
