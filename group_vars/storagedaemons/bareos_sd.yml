@@ -1,4 +1,8 @@
 ---
 
+bareos_sd_directors:
+  - name: "{{ bareos_director_name }}"
+    password: SuperSecretDemoPassword1
+
 bareos_sd_backup_configurations: true
 bareos_sd_install_debug_packages: false

@@ -1,0 +1,66 @@
+---
+
+# retention for volumes in days
+# defined here so it's overwritable (example disaster_recovery)
+volume_retention_db_inc: 7 days
+volume_retention_db_full: 30 days
+
+_bareos_dir_pools_defaults:
+  - name: "{{ bareos_pool_prefix }}_AI_Incremental"
+    pool_type: Backup
+    label_format: "{{ bareos_group | capitalize }}/AI_Inc_"
+    storage: "{{ bareos_storage }}"
+    enabled: true
+    maximum_volume_bytes: 0  # don't set a limit to the volume size
+    maximum_volume_jobs: 1  # only use a volume once
+    volume_retention: 360 days  # volumes will be made available again by the consolidation
+    next_pool: "{{ bareos_pool_prefix }}_AI_Consolidated"
+    autoprune: true
+    # Truncate will actually empty the volumes to reclaim disk space
+    # rather than leaving them as is until they are overwritten by a different job.
+    # this behavior helps us to keep disk space available
+    action_on_purge: Truncate
+
+  - name: "{{ bareos_pool_prefix }}_AI_Consolidated"
+    pool_type: Backup
+    label_format: "{{ bareos_group | capitalize }}/AI_Con_"
+    storage: "{{ bareos_storage }}"  # group_vars/all/main.yml
+    enabled: true
+    maximum_volume_bytes: 0  # don't set a limit to the volume size
+    maximum_volume_jobs: 1  # only use a volume once
+    volume_retention: 360 days  # volumes will be made available again by the consolidation
+    autoprune: true
+    # Truncate will actually empty the volumes to reclaim disk space
+    # rather than leaving them as is until they are overwritten by a different job.
+    # this behavior helps us to keep disk space available
+    action_on_purge: Truncate
+
+  - name: "{{ bareos_pool_prefix }}_DB_Incremental"
+    pool_type: Backup
+    label_format: "{{ bareos_group | capitalize }}/DB_Inc_"
+    storage: "{{ bareos_storage }}"
+    enabled: "{{ bareos_enable_db_pools | default(true) }}"
+    maximum_volume_bytes: 0  # don't set a limit to the volume size
+    maximum_volume_jobs: 1  # only use a volume once
+    volume_retention: "{{ volume_retention_db_inc }}"
+    autoprune: true
+    # Truncate will actually empty the volumes to reclaim disk space
+    # rather than leaving them as is until they are overwritten by a different job.
+    # this behavior helps us to keep disk space available
+    action_on_purge: Truncate
+
+  - name: "{{ bareos_pool_prefix }}_DB_Full"
+    pool_type: Backup
+    label_format: "{{ bareos_group | capitalize }}/DB_Full_"
+    storage: "{{ bareos_storage }}"
+    enabled: "{{ bareos_enable_db_pools | default(true) }}"
+    maximum_volume_bytes: 0  # don't set a limit to the volume size
+    maximum_volume_jobs: 1  # only use a volume once
+    volume_retention: "{{ volume_retention_db_full }}"
+    autoprune: true
+    # Truncate will actually empty the volumes to reclaim disk space
+    # rather than leaving them as is until they are overwritten by a different job.
+    # this behavior helps us to keep disk space available
+    action_on_purge: Truncate
+
+bareos_dir_pools: "{{ _bareos_dir_pools_defaults }}"

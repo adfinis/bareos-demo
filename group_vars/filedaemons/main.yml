@@ -1,6 +1,9 @@
 ---
 # Default backup client configuration for ALL clients (filedaemons).
 
+# always use the storage on the chosen Storage Daemon
+bareos_storage: "Storage_{{ bareos_storagedaemon }}"
+
 # /etc/bareos/bareos-fd.d/director/{{ item.name }}.conf
 bareos_fd_directors:
   - name: "{{ bareos_director }}"
@@ -13,7 +16,7 @@ bareos_fd_directors:
 
 bareos_fd_messages:
   - name: "{{ bareos_message }}"
-    description: "Messages for customer {{ bareos_customer }}"
+    description: "Messages for customer {{ bareos_group }}"
 
 # /etc/bareos/bareos-fd.d/client/myself.conf
 bareos_fd_heartbeat_interval: 60

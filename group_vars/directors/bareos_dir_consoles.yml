@@ -11,4 +11,4 @@ bareos_dir_consoles:
   - name: "{{ bareos_console_admin_username }}"
     password: "{{ bareos_console_admin_password }}"
     profile: admin
-    tls_enable: true
+    tls_enable: false

@@ -1,9 +1,12 @@
 [directors]
-expert-circle-alicea
+expert-circle-alicea ansible_host=192.168.0.4
+
+[webuis:children]
+directors
 
 [storagedaemons]
-expert-circle-boba
-expert-circle-bobb
+expert-circle-boba ansible_host=192.168.0.6
+expert-circle-bobb ansible_host=192.168.0.7
 
 [filedaemons:children]
 filedaemons_hosts
@@ -11,13 +14,13 @@ filedaemons_mariadb
 filedaemons_postgresql
 
 [filedaemons_hosts]
-expert-circle-claraa
-expert-circle-clarab
+expert-circle-claraa ansible_host=192.168.0.8
+#expert-circle-clarab ansible_host=192.168.0.9
 
 [filedaemons_mariadb]
-expert-circle-daniela
-expert-circle-danielb
+expert-circle-daniela ansible_host=192.168.0.10
+#expert-circle-danielb ansible_host=192.168.0.11
 
 [filedaemons_postgresql]
-expert-circle-emiliaa
-expert-circle-emiliaa
+expert-circle-emiliaa ansible_host=192.168.0.12
+#expert-circle-emiliab ansible_host=192.168.0.13

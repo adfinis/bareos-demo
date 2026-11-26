@@ -1,0 +1,22 @@
+---
+
+bareos_webui_tls_enable: false
+
+bareos_webui_directors:
+  - name: "{{ bareos_director_name }}"
+    enabled: true
+    diraddress: "localhost"
+    tls: false  # connection is local on Director
+    pam_console_name: "{{ bareos_console_admin_username }}"  # group_vars/shared_director_webui
+    pam_console_password: "{{ bareos_console_admin_password }}"
+
+# these will end-up in /etc/bareos/bconsole.conf
+bareos_console_directors:
+  #- name: "{{ bareos_console_admin_username }}"
+  - name: "{{ bareos_director_name }}"
+    address: localhost
+    password: "{{ bareos_console_admin_password }}"
+    description: "Bareos Console credentials for Director (Administrator)"
+    tls_enable: true
+    tls_verify_peer: false
+    named_console: "{{ bareos_console_admin_username }}"

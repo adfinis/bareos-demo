@@ -9,6 +9,12 @@ bareos_dir_jobdefs:
     cancel_queued_duplicates: true
     cancel_running_duplicates: false
 
+  - name: JobDef_DefaultJob
+    jobdefs: JobDef_CommonDefaults
+    level: Incremental
+    fileset: SelfTest
+    messages: Standard
+
   - name: JobDef_DirectorSelfBackup
     jobdefs: JobDef_CommonDefaults
     level: Full
@@ -35,14 +41,6 @@ bareos_dir_jobdefs:
     jobdefs: JobDef_CommonDefaults
     level: Full
     fileset: FileSet_PostgreSQL
-
-  - name: JobDef_PostgreSQL_Docker_Backup
-    jobdefs: JobDef_CommonDefaults
-    level: Full
-    fileset: FileSet_PostgreSQL_Docker
-    # script is placed by bareos-fd role
-    client_runbeforejob: >-
-      /usr/local/bin/bareos-psql-docker-dump.sh
 
   # https://docs.gitlab.com/administration/backup_restore/backup_gitlab
   - name: JobDef_Gitlab_Backup

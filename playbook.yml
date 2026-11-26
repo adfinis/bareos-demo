@@ -1,0 +1,47 @@
+---
+
+- name: Setup Bareos repository
+  hosts: all
+  become: true
+  gather_facts: true
+  environment:
+    http_proxy: http://192.168.0.2:30128
+    https_proxy: http://192.168.0.2:30128
+  roles:
+    - adfinis.bareos.bareos_repository
+  tags:
+    - repository
+
+- name: Setup Bareos Director
+  hosts: directors
+  roles:
+    - adfinis.bareos.bareos_dir
+  tags:
+    - director
+
+- name: Setup WebUI
+  hosts: webuis
+  roles:
+    - adfinis.bareos.bareos_webui
+    - adfinis.bareos.bareos_console
+  tags:
+    - webui
+
+- name: Setup Bareos Storagedaemons
+  hosts: storagedaemons
+  roles:
+    - adfinis.bareos.bareos_sd
+  tags:
+    - storage
+
+- name: Manage client resources
+  ansible.builtin.import_playbook: adfinis.bareos.manage_clients_playbook
+  tags:
+    - filedaemons
+    - clients
+
+- name: Manage job resources
+  ansible.builtin.import_playbook: adfinis.bareos.manage_jobs_playbook
+  tags:
+    - filedaemons
+    - jobs

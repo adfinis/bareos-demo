@@ -1,7 +1,7 @@
 ---
 
 bareos_dir_profiles:
-  - name: webui-admin
+  - name: admin
     jobacl:
       - "*all*"
     clientacl:
